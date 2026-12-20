@@ -1,14 +1,14 @@
 """
-G03 - SKADIS Manga Pocket (single book)
-Remix of an existing IKEA SKADIS manga shelf STL.
+G03 - SKADIS Manga Pocket (single book) - designed by Hoppnes
+Derived from my own v1 SKADIS manga shelf (4 books).
 
-Takes the original shelf (90 x 120 x 117.2 mm, inner pocket 80 x 115 mm,
+Takes the v1 shelf (90 x 130 x 117.2 mm, inner pocket 80 x 115 mm,
 side walls 50 mm) and resizes it for ONE book, without touching the
 SKADIS hooks (40 x 40 mm pitch stays exactly the same).
 
 Usage:
     pip install trimesh manifold3d numpy
-    python build.py original_shelf.stl G03_Skadis_Manga_Pocket.stl
+    python source/build.py source/G03_Skadis_Manga_Shelf_v1_4_Books.stl models/G03_Skadis_Manga_Pocket.stl
 """
 import sys
 import numpy as np
@@ -20,9 +20,9 @@ BOOK_THICKNESS = 40.0     # book spine thickness  -> pocket width (X)
 BOOK_WIDTH     = 145.0    # book width            -> pocket depth (Y)
 CLEARANCE_X    = 1.0      # total clearance across the pocket (0.5 per side)
 CLEARANCE_Y    = 0.5      # depth clearance (front is open)
-WALL_HEIGHT    = 75.0     # new side wall height (original: 50)
+WALL_HEIGHT    = 75.0     # new side wall height (v1: 50)
 
-# original model reference values
+# v1 shelf reference values
 ORIG_INNER_X, ORIG_INNER_Y, ORIG_WALL_H = 80.0, 115.0, 50.0
 ORIG_WIDTH, PLATE_REAR_Y = 90.0, 120.0
 

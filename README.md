@@ -10,7 +10,7 @@ Each day is a small, real problem from my own life: a holder, a case, a shelf, a
 |---|---|---|---|
 | 00 | A3 Paper Carrying Tube (screw cap) | Original · trial day | [`day00_a3_paper_tube`](day00_a3_paper_tube) |
 | 02 | AirTag Card v2 (bayonet lock) | Original | [`day02_airtag_card`](day02_airtag_card) |
-| 03 | SKÅDIS Manga Pocket (single book) | Remix | [`day03_skadis_manga_pocket`](day03_skadis_manga_pocket) |
+| 03 | SKÅDIS Manga Pocket (single book) | Original | [`day03_skadis_manga_pocket`](day03_skadis_manga_pocket) |
 | 04 | Hello Kitty Shelf: Lowered Shelves | Remix | [`day04_hello_kitty_shelf_remix`](day04_hello_kitty_shelf_remix) |
 | 05 | Tolerance Test Card (fit calibration and fastener QC) | Original | [`day05_tolerance_test_card`](day05_tolerance_test_card) |
 

@@ -1,6 +1,6 @@
 """
 G03 - SKADIS Manga Pocket: A3 technical drawing (ISO first-angle, scale 1:2).
-Usage: python drawing.py G03_Skadis_Manga_Pocket.stl G03_Skadis_Manga_Pocket_Drawing_EN
+Usage: python drawing.py models/G03_Skadis_Manga_Pocket.stl drawings/G03_Skadis_Manga_Pocket_Drawing_EN
 (writes <name>.pdf and <name>.png)
 """
 import sys
@@ -182,8 +182,8 @@ text(340,100,'ISOMETRIC VIEW  (1:2)',8.5,w='bold')
 notes=["NOTES",
 "1. All dimensions in mm. General tolerance ±0.2 mm (FDM print).",
 "2. Pocket 41 × 145.5 mm fits one book 40 × 145 × 210 mm – 'Climber' (German edition), 0.5 mm clearance per side.",
-"3. Hooks fit the IKEA SKÅDIS pegboard, 40 × 40 mm pitch. Hook geometry unchanged from the original model.",
-"4. Remix of an existing SKÅDIS manga shelf: pocket resized (80 × 115 → 41 × 145.5), side walls raised 50 → 75.",
+"3. Hooks fit the IKEA SKÅDIS pegboard, 40 × 40 mm pitch. Hook geometry identical to v1.",
+"4. Single-book version of the v1 4-book shelf: pocket resized (80 × 115 → 41 × 145.5), side walls raised 50 → 75.",
 "5. Print: PLA, 0.2 mm layers, 4 perimeters, ≥ 20 % infill, standing on its base."]
 for i,s in enumerate(notes): text(25,50-i*5.2,s,7.5 if i==0 else 6.6,ha='left',w='bold' if i==0 else 'normal')
 

@@ -4,6 +4,12 @@ A modification of the "Hello Kitty Mini Shelf" print-in-place shelf. The two mid
 
 ![Technical drawing](G04_Hello_Kitty_Shelf_Remix_Drawing_EN.png)
 
+## Today's need
+
+My girlfriend collects the Hello Kitty figures from McDonald's, and she wanted a Hello Kitty–shaped shelf to put them on. She needed it quickly, so this time I didn't design one from scratch. I downloaded an existing model and edited it instead.
+
+The original shelf has a short middle compartment that is only 46 mm tall, so the figures didn't fit. I lowered both shelves to give the middle compartment a clear height of 71.5 mm. The outer size stayed the same, so the shelf still prints in one piece on my Ender-3 V3. I also turned the edit into a script with the shelf spacing as parameters, so anyone who needs a different spacing can change it (see [Adjusting the shelf spacing](#adjusting-the-shelf-spacing)).
+
 ## Changes (printed size, mm)
 
 | Item | Original | Remix |
@@ -32,6 +38,26 @@ Shelf thickness is 4.64 mm, depth 51.09 mm, and each shelf sits 4.64 mm back fro
 pip install numpy trimesh shapely manifold3d lxml
 python edit_shelves.py original.3mf G04_Hello_Kitty_Shelf_Remix_Body.stl 5 71.5
 ```
+
+## Adjusting the shelf spacing
+
+The last two arguments of `edit_shelves.py` set the shelf positions, in millimetres at printed size:
+
+| Argument | Meaning | This build |
+|---|---|---|
+| `upper_shift_mm` | How far the upper shelf moves down from its original position | `5` |
+| `gap_mm` | Clear gap between the two shelves | `71.5` |
+
+```bash
+# example: keep the upper shelf where it was and make an 80 mm gap
+python edit_shelves.py original.3mf body.stl 0 80
+```
+
+The outer contour does not change, so a larger gap only takes height from the bottom compartment:
+
+bottom compartment (centre) ≈ 103.4 − `upper_shift_mm` − `gap_mm` − 4.6
+
+With the upper shelf lowered 5 mm, a gap of 71.5 leaves 22.2 mm and a gap of 85 leaves 8.7 mm. Keep the gap below about 90 mm, or the lower shelf runs into the curved floor. The lower shelf gets shorter as it moves down, because the head narrows towards the bottom. The upper shelf gets longer as it moves down.
 
 ## Printing
 

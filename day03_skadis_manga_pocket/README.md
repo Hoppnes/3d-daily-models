@@ -5,6 +5,10 @@ This is the single-book version of my own 4-book SKÅDIS manga shelf (v1). The p
 
 ![Technical drawing](drawings/G03_Skadis_Manga_Pocket_Drawing_EN.png)
 
+## Today's need
+
+My girlfriend gave me a volume of the German edition of *Climber* as a gift, and she wanted me to hang it on my SKÅDIS pegboard. My 4-book manga shelf (v1) didn't fit it: the book is 145 mm wide, but the v1 pocket is only 115 mm deep, and a single 40 mm thick book would be loose in its 80 mm wide pocket. So I made a pocket for this one book. It holds the book snugly, spine to the front, and it hangs on the pegboard with the same hooks as v1.
+
 ## Specs
 
 | | v1 – 4 books | G03 – single book |

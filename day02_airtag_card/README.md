@@ -4,6 +4,10 @@ An AirTag holder the size of a credit card (ISO/IEC 7810 ID-1, 85.60 × 53.98 mm
 
 I print with Hyper PLA, which is rigid, so nothing in this design has to bend. The AirTag sits in a locking ring. You push the ring into the card from the back and turn it about 40°. A ramp at the end of the bayonet groove wedges the ring tight. The card also has a Voronoi pattern and a Ø4 hole for a key ring.
 
+## Today's need
+
+My girlfriend bought an AirTag and wanted something to carry it in her wallet. I suggested putting it in one of the credit card slots, and she liked the idea. So I modeled a holder the size of a credit card that slides into a card slot, and printed it quickly so she could start carrying it. My first version had the whole bump on one side and would have bulged in the wallet, so in this version the AirTag sits in the middle of the card and sticks out evenly on both faces.
+
 | | |
 |---|---|
 | Parts | 1. Card body, 2. Locking ring |

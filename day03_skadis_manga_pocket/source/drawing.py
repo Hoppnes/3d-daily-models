@@ -181,9 +181,9 @@ text(340,100,'ISOMETRIC VIEW  (1:2)',8.5,w='bold')
 # ---------- NOTES ----------
 notes=["NOTES",
 "1. All dimensions in mm. General tolerance ±0.2 mm (FDM print).",
-"2. Pocket 41 × 145.5 mm fits one book 40 × 145 × 210 mm – 'Climber' (German edition), 0.5 mm clearance per side.",
+"2. Pocket 41 × 145.5 mm fits one book 40 × 145 × 210 mm, 'Climber' (German edition), 0.5 mm clearance per side.",
 "3. Hooks fit the IKEA SKÅDIS pegboard, 40 × 40 mm pitch. Hook geometry identical to v1.",
-"4. Single-book version of the v1 4-book shelf: pocket resized (80 × 115 → 41 × 145.5), side walls raised 50 → 75.",
+"4. One book version of the v1 shelf for 4 books: pocket changed from 80 × 115 to 41 × 145.5, side walls raised from 50 to 75.",
 "5. Print: PLA, 0.2 mm layers, 4 perimeters, ≥ 20 % infill, standing on its base."]
 for i,s in enumerate(notes): text(25,50-i*5.2,s,7.5 if i==0 else 6.6,ha='left',w='bold' if i==0 else 'normal')
 
@@ -192,9 +192,9 @@ x0,y0,W,H=250,10,160,42
 ax.add_patch(Rectangle((x0,y0),W,H,fill=False,lw=0.7*PT,ec=K,zorder=5))
 line([(x0,y0+28),(x0+W,y0+28)],TN); line([(x0,y0+14),(x0+W,y0+14)],TN)
 for xx in (x0+40,x0+80,x0+120): line([(xx,y0),(xx,y0+28)],TN)
-text(x0+3,y0+37,'SKÅDIS MANGA POCKET – SINGLE BOOK',10.5,ha='left',w='bold')
-text(x0+3,y0+31.5,"for 'Climber' (German edition) · 40 × 145 × 210 mm",7,ha='left')
-cells=[('DESIGNED BY','Hoppnes'),('DATE','18.12.2026'),('SCALE','1:2'),('SHEET','A3 · 1 / 1'),
+text(x0+3,y0+37,'SKÅDIS MANGA POCKET FOR ONE BOOK',10.5,ha='left',w='bold')
+text(x0+3,y0+31.5,"for 'Climber' (German edition), 40 × 145 × 210 mm",7,ha='left')
+cells=[('DESIGNED BY','Hoppnes'),('DATE','18.12.2026'),('SCALE','1:2'),('SHEET','A3, 1 / 1'),
        ('MATERIAL','PLA'),('UNITS','mm'),('DWG NO.','SKD-MANGA-01'),('REV','A')]
 for k,(a,b) in enumerate(cells):
     cx=x0+(k%4)*40; cy=y0+14 if k<4 else y0

@@ -170,7 +170,7 @@ ax.annotate("", (X(a), Z(B.LUG_Z0 - 0.2)), (X(a), Z(-1.6)),
             arrowprops=dict(arrowstyle="-|>", lw=0.6, mutation_scale=7, color="k"), zorder=6)
 ax.text(X(a) + 2, Z(-1.4), "push in", fontsize=6.5, ha="left")
 leader((X(a + half + p['TWIST'] - 2), Z(B.GRV_END)), (X(th1) + 6, Z(3.6)),
-       f"Ramp: ceiling {B.GRV_CEIL} → {B.GRV_END:.2f} (last 30°)\n0.08 mm interference at end = lock")
+       f"Ramp: ceiling {B.GRV_CEIL} to {B.GRV_END:.2f} (last 30°)\n0.08 mm interference at end = lock")
 leader((X(th1 - 6), Z(1.0)), (X(th1) + 6, Z(1.0)), "Groove end = stop")
 ax.text(X(th0), Z(0) - 8.5, f"Body bore, developed along Ø{2*B.R_BORE:.1f} (3 channels, 120° apart)", fontsize=6, va="top")
 title(ux0 + arc(th1)*S2/2, Z(-6.4), "BAYONET DEVELOPMENT  3:1")
@@ -190,7 +190,7 @@ cline((rx - 27, ry), (rx + 27, ry)); cline((rx, ry - 27), (rx, ry + 27))
 leader((rx + np.cos(np.radians(B.LUG_ANG[0]))*18, ry + np.sin(np.radians(B.LUG_ANG[0]))*18),
        (rx + 12, ry + 33), f"{p['N_LUG']}× lug, {p['LUG_W']:.0f}°, {p['LUG_H']} mm")
 leader((rx + p['BOSS_R']*0.9, ry - p['BOSS_R']*0.44), (rx + 28, ry - 26), "30× knurl")
-title(rx, ry - 37, "② LOCKING RING  1:1")
+title(rx, ry - 37, "2  LOCKING RING  1:1")
 ax.text(rx, ry - 42, "print orientation: outer face on bed", fontsize=6, ha="center", color="0.3")
 
 # ================= 5) Exploded isometric =================
@@ -210,17 +210,17 @@ ax.text(347, 278, "EXPLODED VIEW (from back, not to scale)", fontsize=8.5, ha="c
 
 # ================= Assembly + Notes + Title block =================
 steps = ["ASSEMBLY",
-         "1. Place the AirTag into the locking ring (②), either face up.",
-         "2. Align the ring's lugs with the 3 channels in the body (①), push in from the back.",
+         "1. Place the AirTag into the locking ring (2), either face up.",
+         "2. Align the ring's lugs with the 3 channels in the body (1), push in from the back.",
          f"3. Twist ~{p['TWIST']:.0f}° clockwise (viewed from back); it wedges tight at the end.",
          "4. Battery change: twist back and remove the ring.",
          "",
          "NOTES",
          "1. Material: Hyper PLA (no flex required). PETG also works.",
-         "2. ① card face on bed; ② outer face on bed. NO supports.",
-         "3. 0.2 mm layers · 3–4 walls · 20% infill · enable 'detect thin walls' for the pattern.",
-         "4. Lock too tight: build.py → GRV_END +0.05; too loose: −0.05.",
-         "5. AirTag rattles in pocket: CLR_Z 0.10 → 0.05.",
+         "2. Part 1: card face on bed. Part 2: outer face on bed. NO supports.",
+         "3. 0.2 mm layers, 3 or 4 walls, 20% infill. Enable 'detect thin walls' for the pattern.",
+         "4. Lock too tight: in build.py set GRV_END +0.05. Too loose: −0.05.",
+         "5. AirTag rattles in pocket: change CLR_Z from 0.10 to 0.05.",
          f"6. Overall thickness {B.Z_TOP - B.Z_BOT:.1f} mm, split evenly across both card faces (+{B.Z_TOP-p['T_PLATE']:.1f} / −{-B.Z_BOT:.1f}).",
          f"7. Mass ≈ {(BODY.volume() + RING.volume())/1000*1.24*0.85:.0f} g (PLA). All dimensions in mm; unspecified chamfers 0.5×45°."]
 for i, t in enumerate(steps):
@@ -233,14 +233,14 @@ for xx in (tx + 64, tx + 96): line([(xx, ty), (xx, ty + 24)], lw=THIN*1.5)
 def cell(x, y, lab, val, fs=7):
     ax.text(x + 1.5, y + 9, lab, fontsize=4.8, color="0.35")
     ax.text(x + 1.5, y + 2.8, val, fontsize=fs)
-ax.text(tx + 2, ty + 30, "DAY 02 · AirTag Card  v2", fontsize=12, weight="bold", va="center")
+ax.text(tx + 2, ty + 30, "DAY 02  AirTag Card v2", fontsize=12, weight="bold", va="center")
 ax.text(tx + tw - 2, ty + 30, "Daily 3D", fontsize=7, va="center", ha="right", color="0.35")
-cell(tx, ty + 12, "Designer", "Hoppnes · Industrial Design")
+cell(tx, ty + 12, "Designer", "Hoppnes, Industrial Design")
 cell(tx + 64, ty + 12, "Date", "2026-12-18")
 cell(tx + 96, ty + 12, "Scale", "1:1 / 2:1 / 3:1")
-cell(tx, ty, "Parts", "① Card body · ② Locking ring", fs=6.5)
-cell(tx + 64, ty, "Material / Printer", "Hyper PLA · Ender 3 V3", fs=5.6)
-cell(tx + 96, ty, "Sheet", "A3 · 1/1")
+cell(tx, ty, "Parts", "1 Card body, 2 Locking ring", fs=6.5)
+cell(tx + 64, ty, "Material / Printer", "Hyper PLA, Ender 3 V3", fs=5.6)
+cell(tx + 96, ty, "Sheet", "A3, 1/1")
 
 fig.savefig(f"{B.OUT}/G02_AirTag_Card_Technical_Drawing.pdf")
 fig.savefig(f"{B.OUT}/G02_AirTag_Card_Technical_Drawing.png", dpi=170)

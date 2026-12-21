@@ -58,7 +58,7 @@ def title_block(ax, sheet, n_sheets, title, scale, mass):
 
     cell(x0, y0 + 33, "TITLE", title, 10, True)
     cell(x0 + 120, y0 + 33, "DRAWING NO.", DWG_NO, 10, True)
-    cell(x0, y0 + 22, "PROJECT", "3D Daily Models - Day 05")
+    cell(x0, y0 + 22, "PROJECT", "3D Daily Models, Day 05")
     cell(x0 + 120, y0 + 22, "SHEET", f"{sheet} / {n_sheets}")
     cell(x0, y0 + 11, "MATERIAL", "Hyper PLA (rigid)")
     cell(x0 + 60, y0 + 11, "SCALE", scale)
@@ -306,7 +306,7 @@ def sheet1(pdf):
         vs.poly(d, hatch="\\\\\\\\")
     dim(ax, vs.p(W, 0), vs.p(W, T), 6, f"{T:.2f}", side=-1)
     view_title(ax, vs.p(W / 2, 0)[0], 98, "SECTION B-B", "2:1")
-    ax.text(vs.p(W / 2, 0)[0], 92, "(discs hatched opposite: separate bodies, print-in-place)",
+    ax.text(vs.p(W / 2, 0)[0], 92, "(discs hatched the other way: separate bodies printed in place)",
             fontsize=6.5, family=FONT, ha="center", va="top", style="italic")
     k = 4
     cx, cy = vs.p(xs[k], T / 2)
@@ -334,7 +334,7 @@ def sheet1(pdf):
     dim(ax, vd.p(-g.DISC_RMID, h2), vd.p(g.DISC_RMID, h2), 22, f"Ø{2 * g.DISC_RMID:.2f}",
         ext_from=(vd.p(-g.DISC_RMID, h2), vd.p(g.DISC_RMID, h2)))
     dim(ax, vd.p(-rtip, 0), vd.p(rtip, 0), 8, f"Ø{2 * rtip:.2f}", side=-1)
-    dim(ax, vd.p(-rtip - gap, 0), vd.p(rtip + gap, 0), 17, "Ø(5.00 + 2√2·c)", side=-1)
+    dim(ax, vd.p(-rtip - gap, 0), vd.p(rtip + gap, 0), 17, "Ø(5.00 + 2√2 × c)", side=-1)
     dim(ax, vd.p(span, 0), vd.p(span, T), 6, f"{T:.2f}", side=-1)
     dim(ax, vd.p(-span, T), vd.p(-span, zt), 13, f"{g.DISC_SLOT_D:.2f}", side=-1)  # slot depth
     # normal gap callout
@@ -490,7 +490,7 @@ def sheet2(pdf):
         arrow(ax, (xx, ya - 6), (0, -1), 3)
         ax.plot([xx, xx], [ya, ya - 3.5], color="k", lw=THIN)
         ax.text(xx + 3, ya - 6, "A", fontsize=VIEW_FS, family=FONT, weight="bold", va="center")
-    view_title(ax, 52 + L_, 180, "THREAD NUT BAR - TOP VIEW", "2:1")
+    view_title(ax, 52 + L_, 180, "THREAD NUT BAR, TOP VIEW", "2:1")
 
     vs = View(ax, 52 + L_, 88, S2)
     pieces = []
@@ -521,7 +521,7 @@ def sheet2(pdf):
     # --- fit results table (to fill in after printing)
     rows = [["c", "A: pin", "B: disc", "C: key", "Thread"]]
     for c in g.CLEARANCES:
-        rows.append([f"{c:.2f}", "", "", "", "" if c in g.NUT_CLEARANCES else "—"])
+        rows.append([f"{c:.2f}", "", "", "", "" if c in g.NUT_CLEARANCES else "n/a"])
     table(ax, 300, 150, [16, 22, 22, 22, 22], rows, row_h=6.0,
           title="FIT RESULTS  (fill in after printing)")
     ax.text(300, 98, "Key:  X = no fit   P = press   S = slide   F = free / turns",
@@ -532,7 +532,7 @@ def sheet2(pdf):
         "2.  Thread is a custom 60° single-start profile, not ISO metric. Nut and bolt mate at every c.",
         "3.  Record results on this sheet and copy the chosen values into the next models' scripts.",
     ])
-    title_block(ax, 2, 2, "TOLERANCE TEST - ACCESSORIES", "3:1 / 2:1 / 10:1", "≈11 g (all four)")
+    title_block(ax, 2, 2, "TOLERANCE TEST ACCESSORIES", "3:1 / 2:1 / 10:1", "≈11 g (all four)")
     pdf.savefig(fig)
     fig.savefig(os.path.join(OUT, "G05_Tolerance_Test_Card_Drawing_EN_Sheet2.png"), dpi=200)
     plt.close(fig)
@@ -544,7 +544,7 @@ def main():
         sheet1(pdf)
         sheet2(pdf)
         d = pdf.infodict()
-        d["Title"] = "G05 Tolerance Test Card - Technical Drawing"
+        d["Title"] = "G05 Tolerance Test Card, Technical Drawing"
         d["Author"] = "Hoppnes"
 
 

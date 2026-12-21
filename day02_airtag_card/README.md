@@ -1,37 +1,43 @@
-# Day 02 · AirTag Card (v2)
+# Day 02: AirTag Card (v2)
 
-A credit-card-sized (ISO/IEC 7810 ID-1, 85.60 × 53.98 mm) AirTag holder that slips into a wallet card slot. The AirTag passes through the middle of the card, so the protrusion is split evenly across both faces (+3.7 / −3.7 mm, 9.4 mm overall).
+An AirTag holder the size of a credit card (ISO/IEC 7810 ID-1, 85.60 × 53.98 mm) that fits in a wallet card slot. The AirTag sits through the middle of the card, so it sticks out the same amount on both faces (3.7 mm on each side, 9.4 mm in total).
 
-Designed for **rigid Hyper PLA**, so nothing has to flex: the AirTag sits in a locking ring that is pushed into the card from the back and twisted ~40°. A ramped bayonet groove wedges the ring tight at the end of the twist. Includes a Voronoi cut-out pattern and a Ø4 key ring hole.
+I print with Hyper PLA, which is rigid, so nothing in this design has to bend. The AirTag sits in a locking ring. You push the ring into the card from the back and turn it about 40°. A ramp at the end of the bayonet groove wedges the ring tight. The card also has a Voronoi pattern and a Ø4 hole for a key ring.
 
 | | |
 |---|---|
-| Parts | ① Card body · ② Locking ring |
-| Dimensions | 85.60 × 53.98 mm, plate 2.0 mm, 9.4 mm overall |
+| Parts | 1. Card body, 2. Locking ring |
+| Size | 85.60 × 53.98 mm, plate 2.0 mm, 9.4 mm in total |
 | AirTag | Ø31.9 × 8.0 mm, pocket Ø32.3 |
-| Printer / Material | Creality Ender 3 V3 · 0.4 mm nozzle · Hyper PLA |
-| Print settings | No supports · 0.2 mm layers · 3–4 walls · 20% infill |
-| Mass | ≈ 9 g |
+| Printer and material | Creality Ender 3 V3, 0.4 mm nozzle, Hyper PLA |
+| Print settings | No supports, 0.2 mm layers, 3 or 4 walls, 20% infill |
+| Weight | about 9 g |
 
 ## Files
+
 - `G02_AirTag_Card_Body.stl`: print with the card face on the bed
 - `G02_AirTag_Card_Locking_Ring.stl`: print with the outer face on the bed
-- `G02_AirTag_Card_Technical_Drawing.pdf / .png`: A3 technical drawing
-- `build.py`: parametric model plus assembly/interference checks (manifold3d)
-- `draw.py`: technical drawing generator (matplotlib)
+- `G02_AirTag_Card_Technical_Drawing.pdf` and `.png`: A3 technical drawing
+- `build.py`: the parametric model, plus checks for assembly and interference (manifold3d)
+- `draw.py`: makes the technical drawing (matplotlib)
 
 ## Assembly
-1. Place the AirTag into the locking ring (either face up).
-2. Align the ring's 3 lugs with the 3 channels in the card body and push in from the back.
-3. Twist ~40° clockwise (viewed from the back) until it wedges tight.
-4. To change the battery, twist back and remove the ring.
 
-## Tuning (`build.py` → `P` dict and constants)
-- Lock too tight: `GRV_END` +0.05 · too loose: −0.05
-- AirTag rattles in the pocket: `CLR_Z` 0.10 → 0.05
-- Pattern: `PATTERN=False` for a plain card; change `SEED` for a different pattern
+1. Put the AirTag into the locking ring. Either side can face up.
+2. Line up the 3 lugs on the ring with the 3 channels in the card body and push the ring in from the back.
+3. Turn it about 40° clockwise (looking at the back) until it wedges tight.
+4. To change the battery, turn it back and take the ring out.
+
+## Adjusting the fit
+
+These values are in the `P` dictionary and the constants in `build.py`.
+
+- If the lock is too tight, raise `GRV_END` by 0.05. If it is too loose, lower it by 0.05.
+- If the AirTag rattles in the pocket, change `CLR_Z` from 0.10 to 0.05.
+- Set `PATTERN=False` for a plain card, or change `SEED` for a different pattern.
 
 ## Build
+
 ```
 pip install manifold3d trimesh scipy matplotlib
 python build.py && python draw.py

@@ -112,7 +112,7 @@ vdim(cx1 - RJ * S - 4, BY, BY + ZT * S, f"{ZT:.0f}", ext=(cx1 - RB * S, cx1 - RJ
 hdim(BY + (ZT + 12) * S, cx1 - RJ * S, cx1 + RJ * S, "")
 ax.text(cx1 + RJ * S + 2, BY + (ZT + 12) * S, f"Ø{2*RJ:.0f}", va="center", fontsize=6.5)
 hdim(BY + 100 * S, cx1 - RB * S, cx1 + RB * S, f"Ø{2*RB:.1f}")
-label(cx1, BY - 9, "ASSEMBLY – FRONT VIEW", "Scale 1:2")
+label(cx1, BY - 9, "ASSEMBLY, FRONT VIEW", "Scale 1:2")
 ax.text(cx1 + RB * S + 2, BY + (ZT + p["SKIRT"] + 30) * S, "TOP CAP", fontsize=6, rotation=90, va="center")
 ax.text(cx1 + RB * S + 2, BY + 80 * S, "BOTTOM BODY", fontsize=6, rotation=90, va="center")
 
@@ -133,7 +133,7 @@ ax.text(cx2, BY + 150 * S, "A3 roll\n297 mm", ha="center", va="center", fontsize
 vdim(cx2 + RJ * S + 6, BY + p["FLOOR"] * S, BY + (H_TOT - p["FLOOR"]) * S, f"Inner length {H_TOT-2*p['FLOOR']:.1f}",
      ext=(cx2 + RI * S, cx2 + RI * S), side=1)
 hdim(BY + 60 * S, cx2 - RI * S, cx2 + RI * S, f"Ø{2*RI:.0f}")
-label(cx2, BY - 9, "ASSEMBLY – SECTION A-A", "Scale 1:2")
+label(cx2, BY - 9, "ASSEMBLY, SECTION A-A", "Scale 1:2")
 ax.add_patch(plt.Circle((cx2 + (RJ - 2) * S, BY + (ZT + 8) * S), 8, fill=False, lw=LW_THIN, ls="--"))
 ax.text(cx2 + (RJ - 2) * S + 6, BY + (ZT + 8) * S + 8, "B", fontsize=8, weight="bold")
 
@@ -157,7 +157,7 @@ ax.annotate(f"External thread Tr Ø{2*(NR+p['TH_DEPTH']):.1f}×{p['PITCH']:.0f}\
             arrowprops=dict(arrowstyle="-|>", lw=LW_THIN, mutation_scale=5))
 ax.annotate("45° chamfer", xy=(cx3 - (RB + 2) * S, BY + (zc0 + 2) * S), xytext=(L - 22, BY + (zc0 - 25) * S), fontsize=6,
             arrowprops=dict(arrowstyle="-|>", lw=LW_THIN, mutation_scale=5))
-label(cx3, BY - 9, "PART 1 – BOTTOM BODY (section)", "Scale 1:2  ·  print: upright, base on bed")
+label(cx3, BY - 9, "PART 1: BOTTOM BODY (section)", "Scale 1:2, print upright with the base on the bed")
 
 # ======= 4) TOP CAP SECTION =======
 cx4 = 272; by4 = 152
@@ -173,7 +173,7 @@ hdim(by4 + 70 * S, cx4 - RI * S, cx4 + RI * S, f"Ø{2*RI:.0f}")
 ax.annotate(f"Internal thread Ø{2*(NR+p['CLR']+p['TH_DEPTH']):.1f}/Ø{2*(NR+p['CLR']):.1f}×{p['PITCH']:.0f}\n{p['GROOVES']} grip grooves R{p['GROOVE_R']}",
             xy=(cx4 + (NR + 1) * S, by4 + 8 * S), xytext=(cx4 + RJ * S + 2, by4 + 38 * S), fontsize=6,
             arrowprops=dict(arrowstyle="-|>", lw=LW_THIN, mutation_scale=5))
-label(cx4, by4 - 9, "PART 2 – TOP CAP (section)", "Scale 1:2  ·  print: inverted, closed end on bed")
+label(cx4, by4 - 9, "PART 2: TOP CAP (section)", "Scale 1:2, print upside down with the closed end on the bed")
 
 # ======= 5) DETAIL B - thread profile 5:1 =======
 DS = 5.0
@@ -214,10 +214,10 @@ arrow((X(NR), yy), (X(NR + p["TH_DEPTH"]), yy))
 ax.text(X(NR + p["TH_DEPTH"] / 2), yy + 2.2, f"{p['TH_DEPTH']}", ha="center", fontsize=6.5)
 ax.text(X(r_lo) + 1, Y(z_lo) + 2, "body", fontsize=6, bbox=dict(fc="white", ec="none", pad=0.3))
 ax.text(X(r_hi) - 1, Y(z_lo) + 2, "cap", fontsize=6, ha="right", bbox=dict(fc="white", ec="none", pad=0.3))
-ax.text(dx0 + (r_hi - r_lo) * DS / 2, dy0 - 3, "DETAIL B – Thread profile (Scale 5:1)", ha="center", va="top",
+ax.text(dx0 + (r_hi - r_lo) * DS / 2, dy0 - 3, "DETAIL B: Thread profile (Scale 5:1)", ha="center", va="top",
         fontsize=8, weight="bold")
 ax.text(dx0 + (r_hi - r_lo) * DS / 2, dy0 - 7.5,
-        f"Trapezoidal profile, flanks ≤45° (no supports needed)\nCrest / root flat 0.5 · radial clearance {p['CLR']}",
+        f"Trapezoidal profile, flanks ≤45° (no supports needed)\nCrest and root flat 0.5, radial clearance {p['CLR']}",
         ha="center", va="top", fontsize=6)
 
 
@@ -252,15 +252,15 @@ B.SEG, B.DZ = 128, 0.2
 body_lo, cap_lo = B.build_body(), B.build_cap()
 render([(body_lo, (0.30, 0.55, 0.75)), (cap_lo.translate((0, 0, ZT + 45)), (0.95, 0.55, 0.25))],
        386, 100, 0.40)
-ax.text(386, 246, "Isometric – exploded", ha="center", fontsize=8, weight="bold")
+ax.text(386, 246, "Exploded isometric", ha="center", fontsize=8, weight="bold")
 
 # ======= Notes =======
 nx, ny = 236, 124
 notes = [
     "NOTES  (0.4 mm nozzle)",
     "1. Material: PLA or PETG (PETG recommended for carrying in a bag).",
-    "2. Layer 0.24–0.28 mm · 4 walls (=1.6 mm, solid wall) · infill 10%.",
-    "3. NO supports. Creality Print 'Ender-3 V3 – 0.4 nozzle' speed profile.",
+    "2. Layer 0.24 to 0.28 mm, 4 walls (1.6 mm solid wall), infill 10%.",
+    "3. NO supports. Creality Print, Ender 3 V3 0.4 nozzle speed profile.",
     "4. Z-seam aligned to back or random at thread zone; ironing off.",
     "5. If cap is too tight: XY compensation −0.1 mm or scale cap to 100.5%.",
     f"6. Closing: ~{(B.NECK_LEN-1)/p['PITCH']:.0f} turns clockwise; cap stops when seated on the collar.",
@@ -278,7 +278,7 @@ for y in rows:
     ax.plot([tx, tx + tw], [y, y], lw=LW_THIN, color="k")
 ax.plot([tx + 80, tx + 80], [ty, ty + 40], lw=LW_THIN, color="k")
 ax.plot([tx + 120, tx + 120], [ty, ty + 40], lw=LW_THIN, color="k")
-ax.text(tx + 3, ty + 46, "A3 PAPER CARRYING TUBE – SCREW CAP", fontsize=10, weight="bold", va="center")
+ax.text(tx + 3, ty + 46, "A3 PAPER CARRYING TUBE WITH SCREW CAP", fontsize=10, weight="bold", va="center")
 
 
 def cell(x, y, k, v):
@@ -289,15 +289,15 @@ def cell(x, y, k, v):
 cell(tx, ty + 30, "Designed by", "Hoppnes")
 cell(tx + 80, ty + 30, "Date", "13.12.2026")
 cell(tx + 120, ty + 30, "Scale", "1:2 / 5:1")
-cell(tx, ty + 20, "Institution", "Istanbul Beykent Univ. – Industrial Design")
+cell(tx, ty + 20, "Institution", "Istanbul Beykent Univ., Industrial Design")
 cell(tx + 80, ty + 20, "Material", "PLA / PETG")
 cell(tx + 120, ty + 20, "Printer", "Ender 3 V3")
-cell(tx, ty + 10, "Parts", "1 Bottom body · 2 Top cap")
+cell(tx, ty + 10, "Parts", "1 Bottom body, 2 Top cap")
 cell(tx + 80, ty + 10, "Mass (PLA, approx.)", f"~{round(VOL*1.24/5)*5:.0f} g")
-cell(tx + 120, ty + 10, "Paper", "A3 · max. 10 sheets")
-cell(tx, ty, "Files", "G00_A3_Tube_Body.stl · G00_A3_Tube_Cap.stl")
+cell(tx + 120, ty + 10, "Paper", "A3, max. 10 sheets")
+cell(tx, ty, "Files", "G00_A3_Tube_Body.stl, G00_A3_Tube_Cap.stl")
 cell(tx + 80, ty, "Thread", f"Tr Ø{2*(NR+p['TH_DEPTH']):.1f}×{p['PITCH']:.0f} RH")
-cell(tx + 120, ty, "Sheet", "1 / 1  ·  A3")
+cell(tx + 120, ty, "Sheet", "1 / 1, A3")
 # projection method (ISO E)
 ax.text(tx - 3, ty + 3, "ISO-E", fontsize=5, ha="right")
 

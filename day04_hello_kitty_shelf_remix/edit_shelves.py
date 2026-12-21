@@ -1,4 +1,4 @@
-"""Hello Kitty Shelf – lowered shelves remix (Day 04).
+"""Hello Kitty Shelf, lowered shelves remix (Day 04).
 
 Rebuilds the two middle shelves of the shelf body inside a 3MF project.
 Usage:  python edit_shelves.py input.3mf output_body.stl [upper_shift_mm] [gap_mm]

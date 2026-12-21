@@ -8,6 +8,10 @@ A compact, two-part tube for carrying rolled A3 drawings in a bag. The A3 sheet 
 |---|---|
 | ![Exploded view](images/G00_A3_Tube_exploded.png) | ![Assembled view](images/G00_A3_Tube_assembled.png) |
 
+## Today's need
+
+I had to hand in a technical drawing at my university: a single A3 sheet of 90 g/m² paper, and the only copy, with no backup to fall back on. I was taking it there by public transport, where a loose sheet or a folder easily gets bent, creased or crushed in the crowd, and any damage to the drawing would have been permanent. Ready-made project tubes were too big to carry in my bag. So I designed this tube to be printed the same day: the drawing stays rolled inside a rigid case, the screw cap keeps it shut, and the whole tube fits in my bag.
+
 ## Key specs
 
 | | |

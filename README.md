@@ -13,6 +13,7 @@ Each day starts from a small, real problem in my own life, like a holder, a case
 | 03 | SKÅDIS manga pocket for one book | Original | [`day03_skadis_manga_pocket`](day03_skadis_manga_pocket) |
 | 04 | Hello Kitty shelf with lowered shelves | Remix | [`day04_hello_kitty_shelf_remix`](day04_hello_kitty_shelf_remix) |
 | 05 | Tolerance test card for fit and fastener checks | Original | [`day05_tolerance_test_card`](day05_tolerance_test_card) |
+| 06 | Weekly dial box with 14 powder and vitamin sets | Original | [`day06_weekly_dial_box`](day06_weekly_dial_box) |
 
 ## What each day contains
 
